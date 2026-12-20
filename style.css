@@ -1,71 +1,215 @@
+/* 48グループ データベース
+   劇場公演データサイトと同じ形（色付き固定ヘッダー＋白いカード）で、
+   アクセント色だけ紫にしたもの */
+
+:root {
+  --accent: #7c3aed;
+  --accent-dark: #6d28d9;
+  --accent-light: #ede9fe;
+  --accent-ring: #ddd6fe;
+  --bg: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 20px;
-
-  background: #f5f5f5;
-  color: #222;
-
+  padding: 0 0 48px;
+  background: var(--bg);
+  color: var(--text);
   font-family:
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    Meiryo,
     sans-serif;
 }
 
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+/* =========================
+   ヘッダー（データサイトと同じ固定ヘッダー）
+========================= */
+
 header {
-  margin-bottom: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--accent);
+  color: #fff;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+header h1,
+header .back-button,
+header .controls {
+  max-width: 896px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 h1 {
-  margin: 0 0 16px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.back-button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
 
 /* =========================
-   select / controls（統一）
+   本文の幅（データサイトと同じ max-w-4xl）
 ========================= */
 
-select {
-
-  display: block;
-
-  width: 100%;
-
-  padding: 8px 10px;
-
-  font-size: 1rem;
-
-  border-radius: 8px;
-
-  border: 1px solid #ccc;
-
-  box-sizing: border-box;
-
-  background-color: #ffffff;
-
+main,
+.controls,
+.member-list {
+  max-width: 896px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
-/* controlsはレイアウトだけ */
+header .controls {
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+/* =========================
+   入力まわり
+========================= */
+
 .controls {
   display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 8px;
+  margin-bottom: 16px;
   align-items: center;
 }
 
-/* スマホ */
-@media (max-width: 600px) {
-  select {
-    width: 100%;
-  }
+select,
+input[type="text"],
+input[type="date"],
+textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+}
 
-  .controls {
-    flex-direction: column;
-    align-items: stretch;
-  }
+.controls select {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+
+select:focus,
+input[type="text"]:focus,
+input[type="date"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 12px 0 6px;
+}
+
+.description {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+
+.button-area {
+  margin-top: 12px;
+}
+
+.primary-button,
+#assign-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.primary-button:hover,
+#assign-btn:hover {
+  background: var(--accent-dark);
+}
+
+.secondary-button,
+.admin-button {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.secondary-button:hover,
+.admin-button:hover {
+  background: #f8fafc;
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* =========================
-   共通カードUI（統一基準）
+   共通カード
 ========================= */
 
 .member-card,
@@ -73,88 +217,82 @@ select {
 .menu-card,
 .timeline-card,
 .timeline-summary-box,
-.generation-count-row {
+.timeline-current-count,
+.generation-count-row,
+.block,
+.stage-analysis,
+#stage-table-container {
   background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 /* =========================
-   menu
+   トップのメニュー
 ========================= */
 
 .menu-grid {
   display: grid;
-  gap: 16px;
+  gap: 12px;
 }
 
 .menu-card {
   display: block;
-  padding: 20px;
-
+  padding: 16px;
   text-decoration: none;
-  color: #222;
-
-  font-size: 20px;
+  color: var(--text);
+  font-size: 16px;
   font-weight: 700;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.menu-card:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* =========================
-   member grid
+   メンバー一覧
 ========================= */
 
 .member-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 
 .member-card {
   padding: 12px;
   cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s;
 }
 
 .member-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  border-color: var(--accent);
 }
-
-/* =========================
-   名前＋バッジ
-========================= */
 
 .member-name-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-
   margin-bottom: 4px;
 }
 
 .member-name {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.4;
-
   flex: 1;
 }
-
-/* =========================
-   バッジ
-========================= */
 
 .member-badge {
   font-size: 11px;
   padding: 2px 8px;
-
   border-radius: 999px;
   font-weight: 700;
-
   white-space: nowrap;
-
-  border: 1px solid rgba(0,0,0,0.08);
 }
 
 .badge-akb { background: #f48fb1; color: #fff; }
@@ -163,203 +301,172 @@ select {
 .badge-hkt { background: #424242; color: #fff; }
 .badge-ngt { background: #e53935; color: #fff; }
 .badge-stu { background: #4fc3f7; color: #003c57; }
-
-.badge-graduate {
-  background: #b0bec5;
-  color: #fff;
-}
-
-/* =========================
-   kana / sub text
-========================= */
+.badge-graduate { background: #b0bec5; color: #fff; }
 
 .member-kana {
-  color: #666;
-  font-size: 14px;
+  color: var(--muted);
+  font-size: 13px;
   line-height: 1.5;
 }
 
 /* =========================
-   detail page
+   メンバー詳細
 ========================= */
 
 .member-detail {
-  padding: 20px;
+  padding: 16px;
 }
 
 .detail-image {
   width: 100%;
-  border-radius: 14px;
-  margin-bottom: 20px;
+  border-radius: 12px;
+  margin-bottom: 16px;
 }
 
 .detail-name {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   line-height: 1.3;
 }
 
 .detail-kana {
-  color: #666;
-  margin-bottom: 24px;
-  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 20px;
+  font-size: 14px;
 }
 
 .detail-info {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   line-height: 1.7;
+  font-size: 14px;
 }
 
 .label {
   font-weight: 700;
+  color: var(--muted);
 }
 
 /* =========================
-   back button
-========================= */
-
-.back-button {
-  display: inline-block;
-  margin-bottom: 20px;
-
-  text-decoration: none;
-  color: #222;
-
-  font-weight: 700;
-}
-
-.back-button:hover {
-  opacity: 0.7;
-}
-
-/* =========================
-   birthdays / days
-========================= */
-
-.member-card .member-kana {
-  margin-top: 6px;
-}
-
-/* =========================
-   timeline
+   人数遷移
 ========================= */
 
 #year-tabs {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .year-tab {
-  background: #fff;
-  color: #111;
-
-  border: 1px solid #ddd;
-  border-radius: 14px;
-
-  padding: 8px 12px;
-
-  font-size: 14px;
+  background: #f1f5f9;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
   font-weight: 700;
-
+  font-family: inherit;
   cursor: pointer;
-  transition: 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .year-tab:hover {
-  background: #f5f5f5;
+  background: var(--accent-light);
+  color: var(--accent);
 }
 
 .year-tab.active {
-  background: #111;
+  background: #1e293b;
   color: #fff;
-  border-color: #111;
+  border-color: #1e293b;
 }
 
 .timeline-summary-box {
-  padding: 20px;
-  margin-bottom: 20px;
+  padding: 16px;
+  margin-bottom: 16px;
   text-align: center;
 }
 
 .timeline-summary-title {
-  font-size: 14px;
-  color: #666;
-  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
 }
 
 .timeline-summary-count {
-  font-size: 40px;
+  font-size: 36px;
   font-weight: 700;
   line-height: 1.2;
+  color: var(--accent);
 }
 
 .timeline-summary-date {
-  margin-top: 10px;
-  color: #888;
-  font-size: 14px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .timeline-current-count {
-  background: #fff;
-  padding: 16px;
-  border-radius: 14px;
-  margin-bottom: 20px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
   font-weight: 700;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
 }
 
 .generation-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .generation-count-row {
-  padding: 14px;
+  padding: 12px 14px;
   display: flex;
   justify-content: space-between;
   font-weight: 700;
+  font-size: 14px;
 }
 
 .timeline-list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 
 .timeline-card {
-  padding: 20px;
+  padding: 16px;
 }
 
 .timeline-date {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 700;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
 }
 
 .timeline-events {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
 .timeline-event {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-
-  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  border-bottom: 1px solid #f1f5f9;
   padding-bottom: 8px;
 }
 
 .timeline-event-text {
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.5;
 }
 
@@ -367,121 +474,87 @@ select {
   display: flex;
   gap: 10px;
   white-space: nowrap;
+  align-items: baseline;
 }
 
 .timeline-event-value {
   font-weight: 700;
+  color: var(--accent);
 }
 
 .timeline-event-delta {
-  color: #666;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .timeline-members {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .timeline-generation-title {
   font-size: 12px;
   font-weight: 700;
-  margin-bottom: 6px;
+  color: var(--accent);
+  margin-bottom: 4px;
 }
 
 .timeline-generation-members {
   font-size: 12px;
   line-height: 1.8;
-  color: #444;
+  color: #475569;
 }
 
 /* =========================
-   responsive
+   劇場公演
 ========================= */
 
-@media (max-width: 600px) {
+.block {
+  padding: 16px;
+  margin-bottom: 16px;
+}
 
-  body {
-    padding: 16px;
-  }
+.block h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #334155;
+}
 
-  .member-list {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
+.block h3 {
+  margin: 20px 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+}
 
-  .detail-name {
-    font-size: 28px;
-  }
-
-  .timeline-summary-count {
-    font-size: 26px;
-  }
-
-  .timeline-event {
-    align-items: flex-start;
-  }
-
-  .generation-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  }
-
-/* =========================
-   theater stage
-========================= */
-
-.stage-analysis {
-  background: #fff;
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+.block h4 {
+  margin: 16px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
 }
 
 .stage-search {
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
-#stage-search-input {
-  width: 100%;
-  padding: 10px 12px;
-  font-size: 16px;
-
-  border: 1px solid #ccc;
-  border-radius: 8px;
-
-  box-sizing: border-box;
-}
-
-.member {
-  display: inline-block;
+#stage-table-container {
+  padding: 12px;
+  margin-bottom: 12px;
+  overflow-x: auto;
 }
 
 .stage-analysis {
-  font-weight: 700;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  font-size: 14px;
   line-height: 1.8;
 }
 
-@media (max-width: 600px) {
-  #stage-search-input {
-    font-size: 14px;
-  }
-}
-
-/* =========================
-   table container
-========================= */
-
-#stage-table-container {
-  background: #fff;
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-
-  overflow-x: auto;
+.stage-analysis:empty {
+  display: none;
 }
 
 .prediction-scroll {
@@ -489,16 +562,11 @@ select {
   width: 100%;
 }
 
-/* =========================
-   table base
-========================= */
-
 .stage-table {
   width: 100%;
   table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 14px;
+  border-collapse: collapse;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -508,21 +576,26 @@ select {
   table-layout: auto;
 }
 
-/* 共通セル */
 .stage-table th,
 .stage-table td {
-  border: 1px solid #e0e0e0;
-  padding: 8px 10px;
+  border: 1px solid var(--border);
+  padding: 7px 9px;
   text-align: center;
 }
 
-/* 1列目（日時など）はそのまま or 必要なら固定幅 */
-.stage-table th:first-child,
-.stage-table td:first-child {
-  width: 140px; /* 任意 */
+.stage-table th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #334155;
 }
 
-/* メンバー列（2列目以降）を80px固定 */
+.stage-table th:first-child,
+.stage-table td:first-child {
+  width: 140px;
+  background: #f8fafc;
+  font-weight: 700;
+}
+
 .stage-table th:not(:first-child),
 .stage-table td:not(:first-child) {
   width: 80px;
@@ -530,7 +603,6 @@ select {
   max-width: 80px;
 }
 
-/* predictionだけ解除 */
 .stage-table.prediction th:not(:first-child),
 .stage-table.prediction td:not(:first-child) {
   width: auto;
@@ -538,62 +610,204 @@ select {
   max-width: none;
 }
 
-/* =========================
-   ヘッダー
-========================= */
-
-.stage-table th {
-  background: #fafafa;
-  font-weight: 700;
-}
-
-/* =========================
-   日付列
-========================= */
-
-.stage-table td:first-child,
-.stage-table th:first-child {
-  background: #fafafa;
-  font-weight: 700;
-  border-right: 2px solid #d0d0d0;
-}
-
-/* =========================
-   hover
-========================= */
-
 .stage-table tr:hover td:not(:first-child) {
-  background: #f9f9f9;
+  background: #f8fafc;
 }
-
-.stage-table tr:hover td:first-child {
-  background: #fafafa;
-}
-
-/* =========================
-   検索ヒット
-========================= */
 
 .stage-table td.highlight {
-  background: #fff2cc;
-}
-
-/* =========================
-   アンダー
-========================= */
-
-.stage-table .substitute {
-  color: #d32f2f;
+  background: #fef3c7;
   font-weight: 700;
 }
 
+.stage-table .substitute {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.member {
+  display: inline-block;
+}
+
+/* ポジション予想 */
+
+.prediction-summary-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  background: var(--accent-light);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.prediction-summary-box strong {
+  color: var(--accent-dark);
+}
+
+.prediction-placeholder,
+.prediction-error {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.prediction-error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+  font-weight: 700;
+}
+
+#result {
+  margin-top: 14px;
+  line-height: 1.8;
+}
+
+.prediction-row {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.prediction-score {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 管理者 */
+
+.admin-panel {
+  margin-top: 14px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.position-editor {
+  display: grid;
+  gap: 8px;
+}
+
+.position-editor-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.position-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.position-name {
+  font-weight: 700;
+}
+
+.admin-history-list {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-history-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.admin-history-item strong {
+  flex: 1;
+}
+
+.delete-performance {
+  background: #fff;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-save-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.admin-message {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
 /* =========================
-   responsive
+   スマホ
 ========================= */
 
 @media (max-width: 600px) {
-  #stage-table-container {
-    padding: 12px;
+  header {
+    padding: 14px 16px;
+  }
+
+  h1 {
+    font-size: 18px;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  header .controls {
+    flex-direction: row;
+  }
+
+  .member-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .detail-name {
+    font-size: 24px;
+  }
+
+  .timeline-summary-count {
+    font-size: 28px;
+  }
+
+  .generation-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .stage-table {
@@ -604,109 +818,6 @@ select {
   .stage-table td {
     padding: 6px 8px;
   }
-}
-
-/* =========================
-   ポジション予想ツール
-========================= */
-
-.predict-tool,
-.predict-result,
-.block {
-  background: #fff;
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 20px;
-
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-}
-
-/* 見出し統一 */
-.predict-tool h2,
-.predict-result h2,
-.block h2 {
-  margin: 0 0 12px;
-  font-size: 18px;
-}
-
-/* 説明文 */
-.description {
-  font-size: 13px;
-  color: #666;
-  margin-bottom: 10px;
-  line-height: 1.6;
-}
-
-/* 入力欄 */
-#member-input {
-  width: 100%;
-  padding: 8px;
-  font-size: 13px;
-
-  border: 1px solid #ccc;
-  border-radius: 10px;
-
-  box-sizing: border-box;
-
-  resize: vertical;
-  min-height: 20px;
-}
-
-/* ボタン */
-#assign-btn {
-  background: #111;
-  color: #fff;
-
-  border: none;
-  border-radius: 10px;
-
-  padding: 10px 16px;
-
-  font-weight: 700;
-  font-size: 14px;
-
-  cursor: pointer;
-
-  transition: 0.15s;
-}
-
-#assign-btn:hover {
-  opacity: 0.8;
-}
-
-/* 結果エリア */
-#result {
-  margin-top: 16px;
-  line-height: 1.8;
-  font-weight: 400;
-}
-
-/* 予想1行表示用（JS用） */
-.prediction-row {
-  background: #f9f9f9;
-  border-radius: 10px;
-
-  padding: 10px 12px;
-  margin-bottom: 8px;
-
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-/* スコア表示 */
-.prediction-score {
-  color: #666;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-/* モバイル調整 */
-@media (max-width: 600px) {
-
-  #member-input {
-    font-size: 14px;
-  }
 
   #assign-btn {
     width: 100%;
@@ -715,5 +826,13 @@ select {
   .prediction-row {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .position-editor-row {
+    grid-template-columns: 28px 1fr;
+  }
+
+  .position-editor-row select {
+    grid-column: 2;
   }
 }
