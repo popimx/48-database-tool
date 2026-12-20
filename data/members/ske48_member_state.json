@@ -179,11 +179,11 @@
   "西満里奈": [{ "start": "2018-01-21", "end": "2021-03-31", "generation": "ドラフト3期生" }],
   "平田詩奈": [{ "start": "2018-01-21", "end": "2021-03-31", "generation": "ドラフト3期生" }],
 
-  "青海ひな乃": [{ "start": "2018-12-31", "end": null, "generation": "9期生" }],
+  "青海ひな乃": [{ "start": "2018-12-31", "end": "2026-06-30", "generation": "9期生" }],
   "赤堀君江": [{ "start": "2018-12-31", "end": null, "generation": "9期生" }],
   "安達玲奈": [{ "start": "2018-12-31", "end": "2019-01-04", "generation": "9期生" }],
   "荒野姫楓": [{ "start": "2018-12-31", "end": null, "generation": "9期生" }],
-  "池田楓": [{ "start": "2018-12-31", "end": null, "generation": "9期生" }],
+  "池田楓": [{ "start": "2018-12-31", "end": "2026-08-31", "generation": "9期生" }],
   "石川花音": [{ "start": "2018-12-31", "end": "2021-05-31", "generation": "9期生" }],
   "入内嶋涼": [{ "start": "2018-12-31", "end": null, "generation": "9期生" }],
   "大橋真子": [{ "start": "2018-12-31", "end": "2020-09-30", "generation": "9期生" }],
@@ -238,12 +238,18 @@
   "雲井紗菜": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }],
   "桒原椿": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }],
   "近藤海琴": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }],
-  "桜井愛莉咲": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }],
+  "桜井愛莉咲": [{ "start": "2025-03-15", "end": "2026-09-30", "generation": "13期生" }],
   "佐々木希美": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }],
   "立花菖": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }],
   "田村真悠": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }],
   "聖遥花": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }],
-  "福原心春": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }],
+  "福原心春": [{ "start": "2025-03-15", "end": "2026-07-31", "generation": "13期生" }],
   "宮本倫花": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }],
-  "横井志穂": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }]
+  "横井志穂": [{ "start": "2025-03-15", "end": null, "generation": "13期生" }],
+
+  "飯田ゆら": [{ "start": "2026-06-19", "end": null, "generation": "14期生" }],
+  "池田有沙": [{ "start": "2026-06-19", "end": null, "generation": "14期生" }],
+  "竹下茉莉花": [{ "start": "2026-06-19", "end": null, "generation": "14期生" }],
+  "中尾楓華": [{ "start": "2026-06-19", "end": null, "generation": "14期生" }],
+  "矢島凪": [{ "start": "2026-06-19", "end": null, "generation": "14期生" }]
 }

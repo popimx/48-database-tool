@@ -24,10 +24,11 @@
     "joinDate": "2018-01-21",
     "generation": "ドラフト3期",
     "prefecture": "大阪府",
-    "status": "member",
+    "status": "graduated",
     "role": "regular",
     "image": "abe_wakana",
-    "imageYear": 2025
+    "imageYear": 2025,
+    "graduationDate": "2026-08-04"
   },
   {
     "id": "ike_honoka",
@@ -39,10 +40,11 @@
     "joinDate": "2022-01-01",
     "generation": "8期",
     "prefecture": "奈良県",
-    "status": "member",
+    "status": "graduated",
     "role": "regular",
     "image": "ike_honoka",
-    "imageYear": 2025
+    "imageYear": 2025,
+    "graduationDate": "2026-11-06"
   },
   {
     "id": "ikeda_tenna",
@@ -219,10 +221,11 @@
     "joinDate": "2022-01-01",
     "generation": "8期",
     "prefecture": "兵庫県",
-    "status": "member",
+    "status": "graduated",
     "role": "regular",
     "image": "sakamoto_risa",
-    "imageYear": 2025
+    "imageYear": 2025,
+    "graduationDate": "2026-06-30"
   },
   {
     "id": "sakurada_ayaka",
@@ -279,10 +282,11 @@
     "joinDate": "2024-07-11",
     "generation": "10期",
     "prefecture": "大阪府",
-    "status": "member",
+    "status": "graduated",
     "role": "regular",
     "image": "takahashi_kotone",
-    "imageYear": 2025
+    "imageYear": 2025,
+    "graduationDate": "2026-11-19"
   },
   {
     "id": "takeda_kyoka",
@@ -354,10 +358,11 @@
     "joinDate": "2022-12-19",
     "generation": "9期",
     "prefecture": "千葉県",
-    "status": "member",
+    "status": "graduated",
     "role": "regular",
     "image": "nishi_yuma",
-    "imageYear": 2025
+    "imageYear": 2025,
+    "graduationDate": "2026-07-06"
   },
   {
     "id": "nishijima_rio",
@@ -399,10 +404,11 @@
     "joinDate": "2022-12-19",
     "generation": "9期",
     "prefecture": "兵庫県",
-    "status": "member",
+    "status": "graduated",
     "role": "regular",
     "image": "haga_rei",
-    "imageYear": 2025
+    "imageYear": 2025,
+    "graduationDate": "2026-09-26"
   },
   {
     "id": "hirayama_mai",
@@ -534,12 +540,13 @@
     "joinDate": "2022-12-19",
     "generation": "9期",
     "prefecture": "兵庫県",
-    "status": "member",
+    "status": "graduated",
     "role": "regular",
     "image": "yoshimi_ayane",
-    "imageYear": 2025
+    "imageYear": 2025,
+    "graduationDate": "2026-10-04"
   },
-    {
+  {
     "id": "shibuya_asana",
     "groupId": "nmb48",
     "name": "澁谷愛紗南",
@@ -550,7 +557,7 @@
     "generation": "10期",
     "prefecture": "宮城県",
     "status": "member",
-    "role": "kenkyuusei",
+    "role": "regular",
     "image": "shibuya_asana",
     "imageYear": 2025
   },
@@ -565,7 +572,7 @@
     "generation": "10期",
     "prefecture": "奈良県",
     "status": "member",
-    "role": "kenkyuusei",
+    "role": "regular",
     "image": "tanaka_miria",
     "imageYear": 2025
   },
@@ -580,7 +587,7 @@
     "generation": "10期",
     "prefecture": "三重県",
     "status": "member",
-    "role": "kenkyuusei",
+    "role": "regular",
     "image": "miyazaki_sae",
     "imageYear": 2025
   },
@@ -595,11 +602,10 @@
     "generation": "10期",
     "prefecture": "大阪府",
     "status": "member",
-    "role": "kenkyuusei",
+    "role": "regular",
     "image": "yamaguchi_mio",
     "imageYear": 2025
   },
-
   {
     "id": "akamatsu_sora",
     "groupId": "nmb48",

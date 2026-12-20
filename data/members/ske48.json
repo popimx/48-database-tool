@@ -249,10 +249,11 @@
     "joinDate": "2018-12-31",
     "generation": "9期",
     "prefecture": "長崎県",
-    "status": "member",
+    "status": "graduated",
     "role": "チームKⅡ",
     "image": "ikeda_kaede",
-    "imageYear": 2025
+    "imageYear": 2025,
+    "graduationDate": "2026-08-31"
   },
   {
     "id": "ito_miki",
@@ -429,10 +430,11 @@
     "joinDate": "2018-12-31",
     "generation": "9期",
     "prefecture": "愛知県",
-    "status": "member",
+    "status": "graduated",
     "role": "チームE",
     "image": "aoumi_hinano",
-    "imageYear": 2025
+    "imageYear": 2025,
+    "graduationDate": "2026-06-30"
   },
   {
     "id": "aoki_rika",
@@ -640,7 +642,7 @@
     "generation": "13期",
     "prefecture": "岐阜県",
     "status": "member",
-    "role": "kenkyuusei",
+    "role": "チームKⅡ",
     "image": "kawamura_shoko",
     "imageYear": 2025
   },
@@ -655,7 +657,7 @@
     "generation": "13期",
     "prefecture": "愛知県",
     "status": "member",
-    "role": "kenkyuusei",
+    "role": "チームKⅡ",
     "image": "kubota_rei",
     "imageYear": 2025
   },
@@ -669,10 +671,11 @@
     "joinDate": "2025-03-15",
     "generation": "13期",
     "prefecture": "東京都",
-    "status": "member",
+    "status": "graduated",
     "role": "kenkyuusei",
     "image": "sakurai_arisa",
-    "imageYear": 2025
+    "imageYear": 2025,
+    "graduationDate": "2026-09-30"
   },
   {
     "id": "sasaki_nozomi",
@@ -685,7 +688,7 @@
     "generation": "13期",
     "prefecture": "愛知県",
     "status": "member",
-    "role": "kenkyuusei",
+    "role": "チームS",
     "image": "sasaki_nozomi",
     "imageYear": 2025
   },
@@ -715,7 +718,7 @@
     "generation": "13期",
     "prefecture": "東京都",
     "status": "member",
-    "role": "kenkyuusei",
+    "role": "チームKⅡ",
     "image": "tachibana_ayame",
     "imageYear": 2025
   },
@@ -759,10 +762,11 @@
     "joinDate": "2025-03-15",
     "generation": "13期",
     "prefecture": "愛知県",
-    "status": "member",
+    "status": "graduated",
     "role": "kenkyuusei",
     "image": "fukuhara_koharu",
-    "imageYear": 2025
+    "imageYear": 2025,
+    "graduationDate": "2026-07-31"
   },
   {
     "id": "miyamoto_rinka",
@@ -775,7 +779,7 @@
     "generation": "13期",
     "prefecture": "熊本県",
     "status": "member",
-    "role": "kenkyuusei",
+    "role": "チームKⅡ",
     "image": "miyamoto_rinka",
     "imageYear": 2025
   },
@@ -793,5 +797,80 @@
     "role": "kenkyuusei",
     "image": "yokoi_shiho",
     "imageYear": 2025
+  },
+  {
+    "id": "iida_yura",
+    "groupId": "ske48",
+    "name": "飯田ゆら",
+    "kana": "いいだ ゆら",
+    "nickname": "ゆらゆら",
+    "birthday": "2012-07-04",
+    "joinDate": "2026-06-19",
+    "generation": "14期",
+    "prefecture": "愛知県",
+    "status": "member",
+    "role": "kenkyuusei",
+    "image": "iida_yura",
+    "imageYear": 2026
+  },
+  {
+    "id": "ikeda_arisa",
+    "groupId": "ske48",
+    "name": "池田有沙",
+    "kana": "いけだ ありさ",
+    "nickname": "ありたん",
+    "birthday": "2011-08-25",
+    "joinDate": "2026-06-19",
+    "generation": "14期",
+    "prefecture": "愛知県",
+    "status": "member",
+    "role": "kenkyuusei",
+    "image": "ikeda_arisa",
+    "imageYear": 2026
+  },
+  {
+    "id": "takeshita_marika",
+    "groupId": "ske48",
+    "name": "竹下茉莉花",
+    "kana": "たけした まりか",
+    "nickname": "まりぴ",
+    "birthday": "2005-12-17",
+    "joinDate": "2026-06-19",
+    "generation": "14期",
+    "prefecture": "大阪府",
+    "status": "member",
+    "role": "kenkyuusei",
+    "image": "takeshita_marika",
+    "imageYear": 2026
+  },
+  {
+    "id": "nakao_fuka",
+    "groupId": "ske48",
+    "name": "中尾楓華",
+    "kana": "なかお ふうか",
+    "nickname": "ふうかちゃん",
+    "birthday": "2007-01-17",
+    "joinDate": "2026-06-19",
+    "generation": "14期",
+    "prefecture": "愛知県",
+    "status": "member",
+    "role": "kenkyuusei",
+    "image": "nakao_fuka",
+    "imageYear": 2026
+  },
+  {
+    "id": "yajima_nagi",
+    "groupId": "ske48",
+    "name": "矢島凪",
+    "kana": "やじま なぎ",
+    "nickname": "なぎち",
+    "birthday": "2008-09-09",
+    "joinDate": "2026-06-19",
+    "generation": "14期",
+    "prefecture": "愛知県",
+    "status": "member",
+    "role": "kenkyuusei",
+    "image": "yajima_nagi",
+    "imageYear": 2026
   }
 ]
